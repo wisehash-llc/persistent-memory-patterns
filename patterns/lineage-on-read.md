@@ -7,7 +7,7 @@ explicitly. this is the *discovered automatically* property.
 
 this doc covers the read-side mechanics: the `reframed_by` payload shape, how to
 fetch it without N+1 queries, ordering multiple lenses, extending the view to
-`depends-on` and `supersedes` edges, and a failure mode to watch for when
+`depends_on` and `supersedes` edges, and a failure mode to watch for when
 denormalizing the lifecycle field.
 
 ## the reframed_by payload
@@ -98,7 +98,7 @@ surfaces two other edge types.
 
 **depends-on.** if node A depends on node B, and B is later reframed, A's reasoning
 may have shifted without A itself being updated. a lineage view for A can traverse
-its outbound `depends-on` edges and surface the lifecycle of each dependency inline
+its outbound `depends_on` edges and surface the lifecycle of each dependency inline
 — flagging any dependency that is itself `reframed`. the reader gets a signal that
 A's premises may need review without touching A's content.
 

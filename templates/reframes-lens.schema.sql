@@ -9,8 +9,9 @@ BEGIN;
 -- audit trail intact; read-time enrichment surfaces the lens alongside it.
 --
 -- Attribution: the reframes-lens pattern builds on Nate B. Jones's
--- Open Brain 1 (OB1) second-brain thesis and Alan Shurafa's
--- typed-reasoning-edges schema. See README.md for full context.
+-- Open Brain 1 (OB1) second-brain thesis. Alan Shurafa's contributions
+-- informed the typed-reasoning-edge vocabulary the patterns here depend on.
+-- See README.md for full context.
 --
 -- This is a copy-and-adapt template. Rename tables, columns, and roles to
 -- match your stack. All DDL is idempotent — safe to apply more than once.

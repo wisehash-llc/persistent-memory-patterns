@@ -153,7 +153,7 @@ the same node coexist without conflict, and each surfaces on read automatically.
   canonical-walk algorithm in detail, including offline repair for pre-existing
   chains.
 - [`lineage-on-read.md`](lineage-on-read.md) — combining `reframed_by`,
-  `depends-on` traversal, and `supersedes` history into a full lineage view.
+  `depends_on` traversal, and `supersedes` history into a full lineage view.
 - [`templates/reframes-lens.schema.sql`](../templates/reframes-lens.schema.sql) — a
   reference SQL implementation: node and edge tables, the canonicalization trigger,
   the `reframed_by()` function, and suggested indexes.

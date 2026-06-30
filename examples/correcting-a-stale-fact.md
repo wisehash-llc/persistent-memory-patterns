@@ -237,10 +237,18 @@ suppose a third contributor wants to correct the v2.1 lens (b0000000) — maybe 
 found a nuance in b's description. they write:
 
 ```sql
--- third contributor mistakenly targets the corrective node, not the original.
+-- third contributor creates their corrective node, then mistakenly targets
+-- the corrective node rather than the original.
+INSERT INTO nodes (id, content)
+VALUES (
+  'd0000000-0000-0000-0000-000000000001',
+  'Since SpectraDB v2.3, the session isolation level determines read consistency. '
+  'Query-level overrides are available; the instance default is not a fixed guarantee.'
+);
+
 INSERT INTO edges (source_id, target_id, relation, weight)
 VALUES (
-  'd0000000-0000-0000-0000-000000000001',   -- new corrective node (pre-inserted)
+  'd0000000-0000-0000-0000-000000000001',   -- new corrective node
   'b0000000-0000-0000-0000-000000000001',   -- WRONG target: a corrective node, not the original
   'reframes',
   0.95

@@ -17,8 +17,9 @@
 -- (tables, functions, triggers, view, indexes) are unaffected.
 --
 -- Attribution: the reframes-lens pattern builds on Nate B. Jones's
--- Open Brain 1 (OB1) second-brain thesis and Alan Shurafa's
--- typed-reasoning-edges schema. See README.md for full context.
+-- Open Brain 1 (OB1) second-brain thesis. Alan Shurafa's contributions
+-- informed the typed-reasoning-edge vocabulary the patterns here depend on.
+-- See README.md for full context.
 -- ============================================================
 
 BEGIN;

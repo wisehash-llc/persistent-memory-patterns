@@ -31,8 +31,8 @@ the relationship is what the edge vocabulary is for.
 |----------|---------|
 | **supersedes** | A replaces B — timeline moved; B is archived and recedes from normal view |
 | **references** | A cites B as source or context; B's lifecycle is unchanged |
-| **relates-to** | A and B are thematically near each other without a directional dependency |
-| **depends-on** | A needs B to be true or live; records a logical precondition |
+| `relates_to` | A and B are thematically near each other without a directional dependency |
+| `depends_on` | A needs B to be true or live; records a logical precondition |
 | **implements** | A is a concrete instantiation of B; B is the abstract principle |
 | **reframes** | A is a corrective lens for B; B stays visible, marked reframed, and the correction surfaces on read |
 
@@ -87,7 +87,7 @@ a quick guide for the remaining types:
 - **relates-to** — loose thematic proximity. use when the connection is real but
   not directional or causal. the weight field lets you signal strength.
 - **depends-on** — a logical precondition. if B is later reframed or superseded,
-  a query on A's `depends-on` edges surfaces the change automatically.
+  a query on A's `depends_on` edges surfaces the change automatically.
 - **implements** — A is the working instance of B's abstract principle or
   interface. useful for linking pattern definitions to their applied examples.
 
@@ -113,9 +113,8 @@ encounter a chain.
 - **atomic writes** — create the corrective node + create the edge + update the
   original's lifecycle in one transaction.
 - **lifecycle is computable** — a node is `reframed` if and only if it has at
-  least one inbound `reframes` edge with a live source node. denormalizing the
-  lifecycle field is an optional read-performance optimization, not a correctness
-  requirement.
+  least one inbound `reframes` edge. denormalizing the lifecycle field is an
+  optional read-performance optimization, not a correctness requirement.
 - **archiving a corrective node** does not erase the lineage edge — it is
   operational cleanup. the edge persists; the original's denormalized `reframed`
   status may become stale, so check live inbound edges before relying on the

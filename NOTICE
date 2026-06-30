@@ -1,7 +1,7 @@
 persistent-memory-patterns
 Copyright 2026 Ashton Papi
 
-This work documents memory-correction patterns built alongside the
-second-brain thesis of Nate B. Jones, with prompt-engineering ideas from
-Alan Shurafa. The patterns are described from scratch; no third-party
-code is included.
+This work documents memory-correction patterns building on the
+second-brain thesis of Nate B. Jones. Alan Shurafa's contributions
+informed the typed-reasoning-edge vocabulary the patterns here depend on.
+The patterns are described from scratch; no third-party code is included.

@@ -47,7 +47,7 @@ function canonical_original(target_id):
   seen = {current}
 
   loop:
-    next = first outbound reframes edge from current  // earliest by created_at
+    next = target node of the first outbound reframes edge from current  // the target_id, earliest by created_at
     if next is null:
       return current   // no outbound reframes: current is the canonical original
     if next in seen:
