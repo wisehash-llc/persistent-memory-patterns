@@ -120,7 +120,7 @@ the same node coexist without conflict, and each surfaces on read automatically.
   content and all edges that cite it remain intact.
 
 - **lifecycle is computable.** a node is `reframed` if and only if it has at least
-  one inbound `reframes` edge with a live corrective source. denormalizing a
+  one inbound `reframes` edge. denormalizing a
   `lifecycle` column on the node is an optional read-performance optimization, not a
   correctness requirement. if you keep the column, sync it from edge writes. if you
   drop it, derive lifecycle at query time; a partial index on `(target_id) WHERE
