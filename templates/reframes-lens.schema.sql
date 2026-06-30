@@ -130,6 +130,32 @@ BEGIN
   END IF;
 END $$;
 
+-- Idempotent unique constraint: one edge per (source_id, target_id, relation) triple.
+--
+-- This enforces the idempotency invariant for the reframes pattern: re-reframing
+-- the same node must be a no-op — no duplicate edge may exist. Callers that want
+-- a clean no-op on repeat insert should use ON CONFLICT (source_id, target_id,
+-- relation) DO NOTHING.
+--
+-- Interaction with the BEFORE INSERT trigger (Section 3a): the canonicalization
+-- trigger rewrites NEW.target_id to the canonical original BEFORE the row is
+-- written. The unique check therefore runs against the final post-trigger values,
+-- which is the correct enforcement point — duplicate detection happens on the
+-- stored identity, not the caller-supplied identity.
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE  conrelid = 'edges'::regclass
+      AND  contype  = 'u'
+      AND  conname  = 'edges_source_target_relation_uniq'
+  ) THEN
+    ALTER TABLE edges
+      ADD CONSTRAINT edges_source_target_relation_uniq
+      UNIQUE (source_id, target_id, relation);
+  END IF;
+END $$;
+
 -- ============================================================
 -- 3a. CANONICALIZATION TRIGGER — star-pattern enforcement
 --     BEFORE INSERT on edges, reframes relation only.

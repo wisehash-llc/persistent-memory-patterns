@@ -113,12 +113,20 @@ END $$;
 
 
 -- ============================================================
--- Check 3: re-reframing the same node is idempotent — lifecycle
---          stays 'reframed' after a second reframes edge is inserted.
+-- Check 3: re-reframing the same node is idempotent —
+--          lifecycle stays 'reframed' AND the edge count stays 1.
+--
+-- Two assertions:
+--   (a) node_lifecycle() remains 'reframed' — the existing test.
+--   (b) exactly one reframes edge exists for the triple — new assertion.
+--       Without a UNIQUE constraint on (source_id, target_id, relation)
+--       the second insert silently creates a duplicate edge, contradicting
+--       the idempotency invariant even while (a) still passes.
 -- ============================================================
 DO $$
 DECLARE
-  v_lc text;
+  v_lc         text;
+  v_edge_count int;
 BEGIN
   -- First reframes edge: lens (node 2) reframes node E (node 13).
   INSERT INTO edges (source_id, target_id, relation) VALUES (
@@ -127,21 +135,39 @@ BEGIN
     'reframes'
   );
 
-  -- Second reframes edge: same source reframes the same target again.
+  -- Second reframes edge: same source, same target — must be a no-op.
+  -- ON CONFLICT DO NOTHING keeps the block clean so we can proceed to
+  -- the count assertion below. The schema UNIQUE constraint is what
+  -- actually enforces idempotency; this clause just suppresses the error
+  -- so we can assert the count rather than catching an exception.
   INSERT INTO edges (source_id, target_id, relation) VALUES (
     '00000000-0000-0000-0001-000000000002',
     '00000000-0000-0000-0001-000000000013',
     'reframes'
-  );
+  ) ON CONFLICT (source_id, target_id, relation) DO NOTHING;
 
-  -- Lifecycle must remain 'reframed', not change to any other state.
+  -- (a) Lifecycle must remain 'reframed'.
   v_lc := node_lifecycle('00000000-0000-0000-0001-000000000013'::uuid);
   IF v_lc <> 'reframed' THEN
     RAISE EXCEPTION
       'Check 3 FAIL: lifecycle must remain reframed after second reframes edge, got %', v_lc;
   END IF;
 
-  RAISE NOTICE 'Check 3 PASS: re-reframing the same node is idempotent (lifecycle stays reframed)';
+  -- (b) Exactly one edge must exist — no duplicate.
+  SELECT count(*) INTO v_edge_count
+  FROM   edges
+  WHERE  source_id = '00000000-0000-0000-0001-000000000002'
+    AND  target_id = '00000000-0000-0000-0001-000000000013'
+    AND  relation  = 'reframes';
+
+  IF v_edge_count <> 1 THEN
+    RAISE EXCEPTION
+      'Check 3 FAIL (idempotency): expected 1 reframes edge, found %; '
+      'schema must enforce UNIQUE (source_id, target_id, relation)',
+      v_edge_count;
+  END IF;
+
+  RAISE NOTICE 'Check 3 PASS: re-reframing is idempotent — lifecycle stays reframed, edge count = 1';
 END $$;
 
 
@@ -294,9 +320,9 @@ BEGIN
   v_snippet  := v_lenses->1->>'content_snippet';
   v_snip_len := length(v_snippet);
 
-  IF v_snip_len > 200 THEN
+  IF v_snip_len <> 200 THEN
     RAISE EXCEPTION
-      'Check 7 FAIL (truncation): content_snippet is % chars, must be <= 200', v_snip_len;
+      'Check 7 FAIL (truncation): content_snippet is % chars, must be exactly 200', v_snip_len;
   END IF;
 
   RAISE NOTICE
