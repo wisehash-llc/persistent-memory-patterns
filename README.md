@@ -2,7 +2,7 @@
 
 a pattern library for correcting memory without destroying its lineage.
 
-> this repo documents correction patterns built alongside nate b. jones's second-brain
+> this repo documents correction patterns that build on nate b. jones's second-brain
 > thesis and the open brain 1 (ob1) architecture — the argument that sovereign agent
 > memory must be a real, traversable graph, not a flat append log. alan shurafa's
 > contributions to the openclaw / ob1 ecosystem informed the typed-reasoning-edge
